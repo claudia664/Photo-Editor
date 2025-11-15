@@ -1,0 +1,84 @@
+# Copyright Claudia Soare 324CA 2024-2025
+
+Pentru a realiza aceasta tema mi-am definit o structura de date in care am 
+retinut: tipul imaginii, dimensiunile acesteia, coordonatele selectiei,
+valoarea maxima a pixelilor, valorile pixelilor pentru imagine pe care i-am 
+impartit in functie de tipul imaginii intr-o matrice pentru cele alb-negru si
+in trei matrice pentru fiecare canal de culoare pentru cele color.
+Fiecare comanda citita am retinut-o intr-un sir de caractere pe care
+l-am spart in bucati cu ajutorul functiei strtok pentru a extrage numele
+comenzii si parametrii acesteia daca era cazul.
+De fiecare data am afisat mesajele corespunzatoare conform cerintei
+pentru fiecare comanda.
+
+
+Comanda LOAD:
+M-am folosit de functia incarcare_imagine in care am deschis, fisierul
+primit in comanda, pentru citire, am extras tipul, dimesiunile si maximul,
+apoi penreu citirea matricei am analizat tipul imaginii pentru a determina
+daca este text sau binar apoi am citit valorile in mod corespunzator fiecarui
+tip. La final am afisat mesajul corespunzator si am inchis fisierul.
+
+Comanda SELECT:
+M-am folosit de functia selectare pentru a extrage parametrii pe care ulterior
+i-am convertit in numere cu ajutorul functiei atoi, apoi i-am salvat in
+structura. Daca parametrii nu erau conform cerintei am afisat measajul
+corespunzator, la fel si pentru o comanda incorecta.
+
+Comanda SELECT ALL:
+M-am folosit de functia selectare_totala in care am dat selectiei valorile
+intregii imagini,la final afisand mesajul potrivit.
+
+Comanda HISTOGRAM:
+M-am folosit de functia HISTOGRAM pentru a afisa corespunzator mesajele cerute
+in cerinta si de functia histograma pentru a o rezolva. In a doua functie in
+am determinat frecventele pixelilor din matrice si numarul de pixeli pe care
+trebuie sa il aiba fiecare bin. Ulterior am calculat frecventa fiecarui bin
+adunand frecventele pixelilor si am determinat in acelasi timp si maximul
+dintre frecventele binurilor. La final am calculat si am afisat numarul de
+stelute conform explicatiilor din tema.
+
+Comanda EQUALIZE:
+M-am folosit de functia egalizare_imagine in care determin frecventa pixelilor
+din matrice, calculez frecventa fiecarui bin si determin noua valoare a
+fiecarui pixel din imagine cu ajutorul formulei din cerinta temei.
+
+
+Comanda CROP:
+M-am folost de functia Crop pentru a afisa corespunzator mesajele cerute
+in cerinta si de functia crop pentru a realiza comanda. In a doua functie am 
+impartit rezolvarea in doua cazuri in functie de tipul imaginii: alb-negru
+sau color. In fiecare caz am alocat corespunzator matrice temporate in care 
+am pus valorile din matricele initiala care se aflau intre coordonatele
+selectiei. Dupa am dealocat memoria pentru matricele initiale si am alocat-o
+cu noile dimensiuni, ulterior am pus in acestea valorile din matricele
+temporare pentru care am dealocat memoria la final.
+
+Comanda APPLY:
+Aceasta comanda este impartita in mai multe functii pentru fiecare filtru 
+aplicat imaginii. In fiecare caz am declarat matricea kernel si am determinat
+coordonatele pixelilor pentru care pot aplica fara probleme matricea kernel.
+Apoi am calculat pentru fiecare pixel noua valoare dupa aplicarea filtrului
+conform regulilor din tema. Noile valori le-am retinut in metrice temporare
+iar pentru fiecare am procedat similar ca pentru comanda CROP.
+
+Comanda ROTATE:
+M-am folosit de functia ROTATE, in functie de unghiul de rotire am calculat
+noile coordonate ale pixelilor si am pus valorile in matricele temporare.
+La final am dealocat memoria pentru matricele initiale si am alocat-o cu
+noile dimensiuni, ulterior am pus in acestea valorile din matricele
+temporare pentru care am dealocat memoria la final.
+
+Comanda SAVE:
+M-am folosit de functia salvare_imagine in care am analizat daca dupa
+numele fisierului exista "ascii" si daca exista am deschis fisierul pentru
+scriere in format text iar in caz contrat pentru scriere in format binar.
+Pentru fiecare caz am folosit comenzile corespunzatoare pentru a scrie intr-un 
+fisier si am afisat: tipul corespunzator, dimensiunile, maximul pixelilor si 
+valorile pixelilor pentru imagine.
+
+Comanda EXIT:
+M-am folost de functia EXIT pentru a afisa mesajele corespunzatoare si de 
+functia eliberare_imagine prin care am dealocat potrivit toata memoria pentru 
+variabilele cu care am lucrat. 
+
